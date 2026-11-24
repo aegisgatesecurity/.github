@@ -24,7 +24,7 @@ AegisGate inspects traffic between your applications and AI services (LLMs, MCP 
 
 ## Key Technology
 
-- **3-layer detection pipeline**: Regex scanner → ATLAS/compliance engine → Char CNN-BiLSTM neural network
+- **Deterministic detection pipeline**: Regex scanner → ATLAS/compliance engine (neural ML detection withdrawn 2026-11-23)
 - **176 regex patterns** across 6 pillars (PII, secrets, harmful content, injection, compliance, OT/ICS)
 - **31+ compliance frameworks** (OWASP LLM Top 10, MITRE ATLAS, NIST CSF, ISO 27001, EU AI Act, HIPAA, PCI DSS, SOC 2, and more)
 - **Multi-protocol support**: HTTP, MCP, A2A, ACP, ANP
