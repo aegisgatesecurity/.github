@@ -21,10 +21,19 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version: '1.24'
 
-      - name: Install AegisGate Scanner (pinned release)
-        run: go install github.com/aegisgatesecurity/aegisgate-scanner/cmd/aegisgate-scanner@v0.7.1
+      - name: Build AegisGate Scanner (pinned release)
+        run: |
+          # go install is unusable: the scanner's go.mod carries a replace
+          # directive (platformforward bridge -> ../consolidated/aegisgate-
+          # platform), which Go refuses to honor from the module cache.
+          # Recreate the consolidated layout instead — both repos are public.
+          mkdir -p /tmp/agbuild/consolidated
+          git clone --depth 1 --branch v0.7.1 https://github.com/aegisgatesecurity/aegisgate-scanner /tmp/agbuild/aegisgate-scanner
+          git clone --depth 1 https://github.com/aegisgatesecurity/aegisgate-platform /tmp/agbuild/consolidated/aegisgate-platform
+          cd /tmp/agbuild/aegisgate-scanner
+          go build -o /usr/local/bin/aegisgate-scanner ./cmd/aegisgate-scanner
 
       - name: Self-scan with delta gating
         run: |
