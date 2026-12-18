@@ -30,7 +30,7 @@ jobs:
           # platform), which Go refuses to honor from the module cache.
           # Recreate the consolidated layout instead — both repos are public.
           mkdir -p /tmp/agbuild/consolidated
-          git clone --depth 1 --branch v0.8.1 https://github.com/aegisgatesecurity/aegisgate-scanner /tmp/agbuild/aegisgate-scanner
+          git clone --depth 1 --branch v0.8.2 https://github.com/aegisgatesecurity/aegisgate-scanner /tmp/agbuild/aegisgate-scanner
           git clone --depth 1 https://github.com/aegisgatesecurity/aegisgate-platform /tmp/agbuild/consolidated/aegisgate-platform
           cd /tmp/agbuild/aegisgate-scanner
           go build -o /usr/local/bin/aegisgate-scanner ./cmd/aegisgate-scanner
