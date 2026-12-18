@@ -1,0 +1,35 @@
+# AegisGate self-scan gate — reusable workflow (org .github repo).
+# Called by each product repo's own .github/workflows/aegisgate-scan.yml.
+# Dog-food doctrine: our repos fail CI on NEW findings from our own tool.
+#
+# Gate policy (delta gating): findings in the committed .aegisgate-baseline.json
+# are suppressed (accepted, with reasons); any finding NOT in the baseline at
+# fail_on_severity or above fails the run. Baselines are regenerated only by
+# conscious review (--generate-baseline + hand-written reasons per entry).
+on:
+  workflow_call:
+
+jobs:
+  aegisgate-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout calling repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Install AegisGate Scanner (pinned release)
+        run: go install github.com/aegisgatesecurity/aegisgate-scanner/cmd/aegisgate-scanner@v0.7.1
+
+      - name: Self-scan with delta gating
+        run: |
+          # Gate policy: any finding at HIGH or above that is NOT in the
+          # committed .aegisgate-baseline.json fails the run. Per-repo
+          # fixture/corpus exclusions live in .aegisgate.yml (ignore_paths).
+          # Baselines regenerate only by conscious review, with reasons.
+          aegisgate-scanner scan . --baseline .aegisgate-baseline.json --fail-on high --format text
