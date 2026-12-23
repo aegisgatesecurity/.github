@@ -29,7 +29,7 @@ We publish what we ran, not what we believe:
   ships with the number and the recipe.
 - **Pre-registered drills.** When we test, predictions are written down
   before the run. Our 17-case collaboration with
-  [Bloom Labs](https://github.com/aegisgatesecurity/aegisgate-scanner/blob/main/THANKS.md)
+  Bloom Labs
   published both sides' errors — the comparison is only credible because
   neither side got to retune quietly.
 - **Quiets are published.** A deterministic scanner can name what it does not
