@@ -39,6 +39,13 @@ jobs:
         run: |
           # Gate policy: any finding at HIGH or above that is NOT in the
           # committed .aegisgate-baseline.json fails the run. Per-repo
-          # fixture/corpus exclusions live in .aegisgate.yml (ignore_paths).
+          # fixture/corpus exclusions live in the repo's scan policy config
+          # — a NON-discovered filename (aegisgate.config.yml), passed via
+          # --config per the v0.15.6 two-zone doctrine: a .aegisgate.yml in
+          # the scan root is untrusted and policy keys fail closed.
           # Baselines regenerate only by conscious review, with reasons.
-          aegisgate-scanner scan . --baseline .aegisgate-baseline.json --fail-on high --format text
+          CONFIG_ARGS=""
+          if [ -f aegisgate.config.yml ]; then
+            CONFIG_ARGS="--config aegisgate.config.yml"
+          fi
+          aegisgate-scanner scan . $CONFIG_ARGS --baseline .aegisgate-baseline.json --fail-on high --format text
